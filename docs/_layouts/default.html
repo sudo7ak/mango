@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+{% assign chapters = site.pages | where_exp: "p", "p.order" | sort: "order" %}
+<header class="top">
+  <a class="brand" href="{{ '/' | relative_url }}">🌳🐔🐝 1-Acre Farm Runbook</a>
+  <details class="menu">
+    <summary>Chapters</summary>
+    <nav>
+      <ol>
+      {% for p in chapters %}
+        <li{% if p.url == page.url %} class="here"{% endif %}><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>
+      {% endfor %}
+      </ol>
+    </nav>
+  </details>
+</header>
+
+<main>
+  {% if page.order == 1 %}<p class="chapter-no">Start here</p>{% elsif page.order > 14 %}<p class="chapter-no">Reference</p>{% elsif page.order %}<p class="chapter-no">Chapter {{ page.order | minus: 1 }}</p>{% endif %}
+  {{ content }}
+
+  {% for p in chapters %}
+    {% if p.url == page.url %}
+      {% assign i = forloop.index0 %}
+      {% assign prev_i = i | minus: 1 %}
+      {% assign next_i = i | plus: 1 %}
+      <nav class="pager">
+        {% if i > 0 %}<a class="prev" href="{{ chapters[prev_i].url | relative_url }}"><small>← Previous</small><span>{{ chapters[prev_i].title }}</span></a>{% else %}<span></span>{% endif %}
+        {% if chapters[next_i] %}<a class="next" href="{{ chapters[next_i].url | relative_url }}"><small>Next →</small><span>{{ chapters[next_i].title }}</span></a>{% endif %}
+      </nav>
+    {% endif %}
+  {% endfor %}
+</main>
+
+<footer>
+  Written for farmers in hot, dry black-soil areas such as Amravati (Vidarbha, Maharashtra). Numbers are planning estimates, not promises: check prices and schemes locally with your KVK before you spend.
+</footer>
+</body>
+</html>

@@ -1,0 +1,18 @@
+title: "1-Acre Farm Runbook"
+description: "Moringa + desi chicken + honeybees on one acre: how, when and why, step by step."
+baseurl: "/mango"
+url: "https://sudo7ak.github.io"
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+plugins:
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+  collections: false
+defaults:
+  - scope: { path: "" }
+    values: { layout: default }
+exclude:
+  - README.md
